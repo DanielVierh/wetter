@@ -734,10 +734,10 @@ function requestWeatherForecast(lat, lon) {
         const alertAmount = data.alerts.length;
         if (alertAmount > 1) {
           btnShowMoreAlerts.classList.add("active");
-          outpAlertHeadline.innerHTML = "Wetteralarm " + "1/" + alertAmount;
+          outpAlertHeadline.innerHTML = "Wetterwarnung " + "1/" + alertAmount;
         } else {
           btnShowMoreAlerts.classList.remove("active");
-          outpAlertHeadline.innerHTML = "Wetteralarm " + "1/" + alertAmount;
+          outpAlertHeadline.innerHTML = "Wetterwarnung " + "1/" + alertAmount;
         }
 
         //* Weiter Button
@@ -754,7 +754,7 @@ function requestWeatherForecast(lat, lon) {
           alertSender = data.alerts[showAlert].sender_name;
 
           outpAlertHeadline.innerHTML =
-            "Wetteralarm " + (showAlert + 1) + "/" + alertAmount;
+            "Wetterwarnung " + (showAlert + 1) + "/" + alertAmount;
           document.getElementById("outpAlertTitle").innerHTML = alertEvent;
           document.getElementById("outpAlertMessage").innerHTML = alertBody;
           document.getElementById("outpAlertStart").innerHTML =
