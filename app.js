@@ -634,6 +634,29 @@ function dcrK(val, offs) {
 //?####################################################################################################
 //* ANCHOR -  Forecast
 //?####################################################################################################
+function setWeatherEffect(weather) {
+  const card = document.getElementById("weatherCard");
+  const id = weather.id;
+  let effect;
+
+  if (id >= 200 && id <= 232) effect = "storm";
+  else if (id >= 300 && id <= 321) effect = "rain";
+  else if (id >= 500 && id <= 531) effect = "rain";
+  else if (id >= 600 && id <= 622) effect = "snow";
+  else if (id >= 700 && id <= 781) effect = "mist";
+  else if (id === 800) effect = "clear";
+  else if (id >= 801 && id <= 804) effect = "clouds";
+  else {
+    delete card.dataset.weather;
+    delete card.dataset.timeOfDay;
+    console.warn("Unbekannter Wettercode für Wettereffekt:", id);
+    return;
+  }
+
+  card.dataset.weather = effect;
+  card.dataset.timeOfDay = weather.icon.endsWith("n") ? "night" : "day";
+}
+
 function requestWeatherForecast(lat, lon) {
   loadSpinner();
   const apiLink = `https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${lon}&appid=${ky}&lang=de&units=metric`;
@@ -667,6 +690,7 @@ function requestWeatherForecast(lat, lon) {
 
       iconValRaw = data.current.weather[0].icon;
       iconVal = iconValRaw.slice(-1);
+      setWeatherEffect(data.current.weather[0]);
 
       currentWeatherSummary = {
         current: currTEMP,
