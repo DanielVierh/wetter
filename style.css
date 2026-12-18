@@ -1276,64 +1276,57 @@ button {
   mask-image: linear-gradient(black 55%, transparent);
 }
 
-#weatherCard[data-weather="clear"][data-time-of-day="day"]::before {
+#weatherCard[data-weather=clear][data-time-of-day=day]::before {
   background: radial-gradient(circle at 75% 0, rgba(255, 215, 112, 0.45), transparent 55%);
   animation: weather-glow 6s ease-in-out infinite alternate;
 }
 
-#weatherCard[data-weather="clear"][data-time-of-day="night"]::before {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8) 1px, transparent 2px) 0 0 / 105px 85px,
-    radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.6) 1px, transparent 2px) 0 0 / 145px 120px,
-    radial-gradient(circle at 75% 0, rgba(125, 162, 225, 0.35), transparent 55%);
+#weatherCard[data-weather=clear][data-time-of-day=night]::before {
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8) 1px, transparent 2px) 0 0/105px 85px, radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.6) 1px, transparent 2px) 0 0/145px 120px, radial-gradient(circle at 75% 0, rgba(125, 162, 225, 0.35), transparent 55%);
 }
 
-#weatherCard[data-weather="clouds"]::before,
-#weatherCard[data-weather="mist"]::before {
-  background:
-    radial-gradient(ellipse at 20% 15%, rgba(225, 233, 240, 0.28), transparent 48%),
-    radial-gradient(ellipse at 80% 30%, rgba(203, 218, 228, 0.3), transparent 50%);
+#weatherCard[data-weather=clouds]::before,
+#weatherCard[data-weather=mist]::before {
+  background: radial-gradient(ellipse at 20% 15%, rgba(225, 233, 240, 0.28), transparent 48%), radial-gradient(ellipse at 80% 30%, rgba(203, 218, 228, 0.3), transparent 50%);
   animation: weather-glow 8s ease-in-out infinite alternate;
 }
 
-#weatherCard[data-weather="rain"]::before,
-#weatherCard[data-weather="storm"]::before {
+#weatherCard[data-weather=rain]::before,
+#weatherCard[data-weather=storm]::before {
   background: linear-gradient(160deg, rgba(59, 83, 115, 0.5), rgba(17, 32, 55, 0.2));
 }
 
-#weatherCard[data-weather="snow"]::before {
+#weatherCard[data-weather=snow]::before {
   background: linear-gradient(160deg, rgba(190, 219, 237, 0.3), transparent);
 }
 
-#weatherCard[data-weather="rain"]::after,
-#weatherCard[data-weather="storm"]::after {
-  background:
-    radial-gradient(ellipse 1px 9px at 20px 20px, rgba(197, 225, 255, 0.65) 95%, transparent) 0 0 / 120px 120px,
-    radial-gradient(ellipse 1px 12px at 90px 70px, rgba(197, 225, 255, 0.45) 95%, transparent) 40px 30px / 180px 160px;
-  animation: weather-precipitation 2s linear infinite;
+#weatherCard[data-weather=rain]::after,
+#weatherCard[data-weather=storm]::after {
+  background: radial-gradient(ellipse 1px 9px at 20px 20px, rgba(197, 225, 255, 0.65) 95%, transparent) 0 0/120px 120px, radial-gradient(ellipse 1px 12px at 90px 70px, rgba(197, 225, 255, 0.45) 95%, transparent) 40px 30px/180px 160px;
+  animation: weather-precipitation 0.8s linear infinite;
 }
 
-#weatherCard[data-weather="snow"]::after {
-  background:
-    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.9) 2px, transparent 3px) 0 0 / 120px 120px,
-    radial-gradient(circle at 90px 70px, rgba(255, 255, 255, 0.65) 3px, transparent 4px) 40px 30px / 180px 160px;
+#weatherCard[data-weather=snow]::after {
+  background: radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.9) 2px, transparent 3px) 0 0/120px 120px, radial-gradient(circle at 90px 70px, rgba(255, 255, 255, 0.65) 3px, transparent 4px) 40px 30px/180px 160px;
   animation: weather-precipitation 10s linear infinite;
 }
 
 @keyframes weather-precipitation {
-  to { background-position: 0 240px, 40px 350px; }
+  to {
+    background-position: 0 240px, 40px 350px;
+  }
 }
-
 @keyframes weather-glow {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
   #weatherCard[data-weather][data-time-of-day]::before,
   #weatherCard[data-weather][data-time-of-day]::after {
     animation: none;
   }
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
